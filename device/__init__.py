@@ -4,6 +4,7 @@ import time
 import uiautomator2
 
 HAYDAY_ACTIVITY = "com.supercell.hayday/.GameApp"
+HAYDAY_PACKAGE = "com.supercell.hayday"
 KEYGUARD_RE = re.compile(r"KeyguardServiceDelegate\s+showing=(true|false)")
 
 
@@ -44,3 +45,12 @@ def launch() -> None:
     """Launch app."""
     d = get_device()
     d.shell(f"am start --user current -S -n {HAYDAY_ACTIVITY}")
+
+
+def terminate() -> None:
+    """Terminate app."""
+    d = get_device()
+    d.press("home")
+    time.sleep(1.0)
+
+    d.shell(f"am force-stop --user current {HAYDAY_PACKAGE}")

@@ -25,3 +25,9 @@ def unlock() -> None:
 def launch() -> None:
     """Launch app."""
     device.launch()
+
+
+@device_app.command()
+def terminate() -> None:
+    """Terminate app."""
+    device.terminate()
