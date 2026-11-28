@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hd"
+version = "0.0.1"
+dependencies = [
+    "typer",
+    "uiautomator2",
+    "opencv-python-headless",
+]
+
+[project.scripts]
+hd = "cli:app"
+
+[tool.setuptools.packages.find]
+include = ["cli*", "device*"]
