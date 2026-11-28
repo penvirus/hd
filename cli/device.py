@@ -1,5 +1,7 @@
 import typer
 
+import device
+
 device_app = typer.Typer(
     name="device",
     help="Device lock, unlock, app launch, and user switching.",
@@ -16,7 +18,7 @@ def lock() -> None:
 @device_app.command()
 def unlock() -> None:
     """Wake and unlock the device."""
-    typer.echo("TODO: unlock")
+    device.unlock()
 
 
 @device_app.command()
