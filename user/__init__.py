@@ -39,3 +39,17 @@ def list_all() -> list[AndroidUser]:
         )
 
     return users
+
+
+def switch_to(user_id: int) -> None:
+    users = list_all()
+    target = next((u for u in users if u.user_id == user_id), None)
+    if target is None:
+        raise ValueError(f"Unknown user {user_id}")
+
+    if target.current:
+        return
+
+    res = device.get_device().shell(f"am switch-user {user_id}")
+    if res.exit_code != 0:
+        raise RuntimeError(f"Failed to switch to user {user_id}: {res.output.strip()}")

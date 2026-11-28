@@ -19,4 +19,4 @@ def user_cmd(
             else:
                 typer.echo(line)
     else:
-        typer.echo(f"Switched to user {user_id}.")
+        user.switch_to(user_id)
