@@ -32,3 +32,8 @@ def unlock() -> None:
 
     if is_locked(d):
         raise RuntimeError("Lockscreen still showing after swipe")
+
+def lock() -> None:
+    """Lock the device."""
+    d = get_device()
+    d.screen_off()

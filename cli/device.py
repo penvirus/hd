@@ -12,7 +12,7 @@ device_app = typer.Typer(
 @device_app.command()
 def lock() -> None:
     """Lock the device."""
-    typer.echo("TODO: lock")
+    device.lock()
 
 
 @device_app.command()
