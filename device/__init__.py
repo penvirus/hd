@@ -3,6 +3,7 @@ import re
 import time
 import uiautomator2
 
+HAYDAY_ACTIVITY = "com.supercell.hayday/.GameApp"
 KEYGUARD_RE = re.compile(r"KeyguardServiceDelegate\s+showing=(true|false)")
 
 
@@ -37,3 +38,9 @@ def lock() -> None:
     """Lock the device."""
     d = get_device()
     d.screen_off()
+
+
+def launch() -> None:
+    """Launch app."""
+    d = get_device()
+    d.shell(f"am start --user current -S -n {HAYDAY_ACTIVITY}")

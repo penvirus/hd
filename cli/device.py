@@ -24,4 +24,4 @@ def unlock() -> None:
 @device_app.command()
 def launch() -> None:
     """Launch app."""
-    typer.echo("TODO: launch")
+    device.launch()
