@@ -1,6 +1,7 @@
 import typer
 
 from cli.device import device_app
+from cli.user import user_cmd
 
 app = typer.Typer(
     name="hd",
@@ -9,3 +10,4 @@ app = typer.Typer(
 )
 
 app.add_typer(device_app, name="device")
+app.command("user")(user_cmd)

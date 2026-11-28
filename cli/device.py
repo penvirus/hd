@@ -4,7 +4,7 @@ import device
 
 device_app = typer.Typer(
     name="device",
-    help="Device lock, unlock, app launch, and user switching.",
+    help="Device lock, unlock, app launch, and terminate.",
     no_args_is_help=True,
 )
 

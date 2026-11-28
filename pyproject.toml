@@ -15,4 +15,4 @@ dependencies = [
 hd = "cli:app"
 
 [tool.setuptools.packages.find]
-include = ["cli*", "device*"]
+include = ["cli*", "device*", "user*"]
