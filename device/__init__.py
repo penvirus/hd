@@ -4,9 +4,14 @@ import re
 import time
 import uiautomator2
 
+import vision
+
 HAYDAY_ACTIVITY = "com.supercell.hayday/.GameApp"
 HAYDAY_PACKAGE = "com.supercell.hayday"
 KEYGUARD_RE = re.compile(r"KeyguardServiceDelegate\s+showing=(true|false)")
+ANCHOR_TEMPLATE = (
+    Path(__file__).resolve().parent.parent / "templates" / "hud" / "anchor.png"
+)
 
 
 @functools.lru_cache(maxsize=1)
@@ -61,3 +66,19 @@ def screenshot(path: Path) -> None:
     """Take a screenshot."""
     d = get_device()
     d.screenshot(str(path))
+
+
+def wait_until_ready(
+    timeout: float = 25.0, interval: float = 0.5
+) -> tuple[int, int, float]:
+    """Poll screenshots until the HUD anchor is visible."""
+    d = get_device()
+    deadline = time.monotonic() + timeout
+
+    while time.monotonic() < deadline:
+        frame = d.screenshot(format="opencv")
+        if match := vision.find_template(frame, ANCHOR_TEMPLATE):
+            return match
+        time.sleep(interval)
+
+    raise TimeoutError(f"Timed out after {timeout:.1f}s waiting for the HUD anchor")
