@@ -1,3 +1,4 @@
+from pathlib import Path
 import functools
 import re
 import time
@@ -54,3 +55,9 @@ def terminate() -> None:
     time.sleep(1.0)
 
     d.shell(f"am force-stop --user current {HAYDAY_PACKAGE}")
+
+
+def screenshot(path: Path) -> None:
+    """Take a screenshot."""
+    d = get_device()
+    d.screenshot(str(path))
